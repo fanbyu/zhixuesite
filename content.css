@@ -1,0 +1,118 @@
+#voice-score-container {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: "Microsoft YaHei", Arial, sans-serif;
+  color: #111827;
+}
+
+#voice-score-logo {
+  width: 160px;
+  height: auto;
+  display: block;
+  margin: 2px auto 8px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+#voice-score-toggle {
+  width: 120px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#voice-score-toggle:hover {
+  background: #1d4ed8;
+}
+
+#voice-score-status {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #4b5563;
+  width: 160px;
+}
+
+#voice-score-continuous {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #374151;
+  user-select: none;
+}
+
+#voice-score-continuous-toggle {
+  width: 14px;
+  height: 14px;
+  accent-color: #2563eb;
+}
+
+
+#voice-score-progress {
+  margin-top: 6px;
+  width: 160px;
+  height: 3px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#voice-score-progress::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #60a5fa;
+  transform: translateX(-100%);
+  animation: voice-score-progress 1.2s ease-in-out infinite;
+}
+
+#voice-score-container.is-recognizing #voice-score-progress {
+  opacity: 1;
+}
+
+#voice-score-container.is-waiting-gap #voice-score-progress {
+  opacity: 1;
+}
+
+#voice-score-container.is-waiting-gap #voice-score-progress::after {
+  animation-play-state: paused;
+  width: 100%;
+  background: #f59e0b;
+  transform: translateX(0);
+}
+
+#voice-score-container.is-waiting-gap #voice-score-status::after {
+  content: "（处理中/间隙中）";
+  margin-left: 4px;
+  color: #f59e0b;
+}
+
+
+@keyframes voice-score-progress {
+
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(60%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+

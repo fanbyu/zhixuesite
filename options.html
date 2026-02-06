@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>语音阅卷自动打分 - 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>语音阅卷自动打分</h1>
+      <p class="subtitle">配置分数填写后的后续操作和目标输入框</p>
+
+      <section class="card">
+        <h2>目标输入框</h2>
+        <label>
+          CSS 选择器（可选）
+          <input id="targetSelector" type="text" placeholder="例如：#scoreInput 或 .score-field" />
+        </label>
+        <p class="hint">留空时，插件会使用当前聚焦的输入框或第一个可编辑输入框。</p>
+      </section>
+
+      <section class="card">
+        <h2>填写后续操作</h2>
+        <label class="radio">
+          <input type="radio" name="postAction" value="none" />
+          不执行任何操作
+        </label>
+        <label class="radio">
+          <input type="radio" name="postAction" value="enter" />
+          触发回车键
+        </label>
+        <label class="radio">
+          <input type="radio" name="postAction" value="click" />
+          点击指定按钮
+        </label>
+        <label>
+          按钮 CSS 选择器
+          <input id="buttonSelector" type="text" placeholder="例如：#submitBtn 或 .save-score" />
+        </label>
+        <p class="hint">选择“点击指定按钮”时生效。</p>
+        <label class="checkbox">
+          <input id="continuousMode" type="checkbox" />
+          连续语音输入（自动进入下一次识别）
+        </label>
+      </section>
+
+
+      <button id="save" type="button">保存设置</button>
+      <span id="status"></span>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "语音阅卷自动打分",
+  "version": "1.0.0",
+  "description": "在阅卷页面通过语音输入分数并自动填入指定文本框。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://edc.zhixue.com/*"],
+  "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["logo/logo.jpg"],
+      "matches": ["https://edc.zhixue.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://edc.zhixue.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
